@@ -242,6 +242,62 @@ footer a:hover{color:#fff}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 
+/* wall up under the hero */
+.wallup{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;align-items:center;background:var(--stone);border-radius:14px;padding:26px 30px;margin-bottom:28px}
+.wu-svg{width:100%;height:auto;display:block}
+.wu-footing{transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
+.wu-u{transform-box:fill-box;transform-origin:center bottom;transform:translateY(-90px);opacity:0}
+.wu-dpc{transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
+.wallup.go .wu-footing{transition:transform .45s ease-out .2s;transform:none}
+.wallup.go .wu-u{transition:transform .38s cubic-bezier(.3,1.25,.5,1) var(--t),opacity .2s var(--t);transform:none;opacity:1}
+.wallup.go .wu-dpc{transition:transform .5s ease-out 1.35s;transform:none}
+.wu-steps{list-style:none;display:grid;gap:10px;counter-reset:s}
+.wu-steps li{counter-increment:s;display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:1.6rem;text-transform:uppercase;color:#a3a7ad;transition:color .3s var(--t)}
+.wu-steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#a3a7ad;font-size:1.1rem;transition:background .3s var(--t),color .3s var(--t)}
+.wallup.go .wu-steps li{color:var(--ink)}
+.wallup.go .wu-steps li::before{background:var(--brick);color:#fff}
+
+
+/* LOADER: coursework */
+.loader{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;transition:opacity .4s ease,visibility .4s;animation:ldSafe .01s 2.6s forwards}
+.loader.done{opacity:0;visibility:hidden}
+@keyframes ldSafe{to{opacity:0;visibility:hidden}}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+.ld-wall{display:grid;gap:4px;width:232px}
+.ld-row{display:flex;gap:4px;justify-content:center}
+.ld-row.off{transform:translateX(0)}
+.ld-b{width:54px;height:20px;border-radius:2px;background:#c8623d;opacity:0;transform:translateY(-46px);animation:ldDrop .32s cubic-bezier(.3,1.3,.5,1) forwards}
+.ld-b.h{width:25px}
+.ld-b:nth-child(3n){background:#b4532f}.ld-b:nth-child(4n+1){background:#d9774f}
+.ld-dpc{height:5px;background:var(--dpc);transform:scaleX(0);transform-origin:left;animation:ldLine .35s ease-out .12s forwards}
+.ld-name{font-family:var(--display);font-weight:700;font-size:1.9rem;text-transform:uppercase;color:#1f4d2c;letter-spacing:.02em;opacity:0;transform:translateY(10px);animation:ldUp .4s ease-out 1.3s forwards}
+.ld-cap{font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);opacity:0;animation:ldUp .4s ease-out 1.5s forwards;margin-top:-10px}
+@keyframes ldDrop{to{opacity:1;transform:none}}
+@keyframes ldLine{to{transform:none}}
+@keyframes ldUp{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ld-b,.ld-dpc,.ld-name,.ld-cap{animation:none;opacity:1;transform:none}.loader{animation:ldSafe .01s .6s forwards}}
+
+/* hero: terracotta brickwork ground, forest green type */
+.hero{background-color:#e3a080;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='30'%3E%3Crect width='88' height='30' fill='%23f2d9cb'/%3E%3Crect x='1' y='1' width='41' height='12.5' fill='%23e3a080'/%3E%3Crect x='45' y='1' width='41' height='12.5' fill='%23dc9472'/%3E%3Crect x='-21' y='16' width='41' height='12.5' fill='%23e8ab8d'/%3E%3Crect x='23' y='16' width='41' height='12.5' fill='%23de9878'/%3E%3Crect x='67' y='16' width='41' height='12.5' fill='%23e3a080'/%3E%3C/svg%3E");background-size:88px 30px}
+.hero h1,.hero h1 .accent{color:#1f4d2c}
+.hero .lede{color:#1b1c1f;font-weight:500}
+.hero .btn-ghost{background:#fff;border-color:#1f4d2c;color:#1f4d2c}
+.hero .btn-ghost:hover{background:#1f4d2c;color:#fff}
+.hero .lede{background:rgba(255,255,255,.88);padding:10px 14px;border-radius:10px;margin-top:16px}
+.hero .cta-row{margin-top:20px}
+.wall-sec{padding-top:40px;padding-bottom:0}
+@media (max-width:880px){
+  .wallup{grid-template-columns:1fr;padding:20px 18px;gap:18px}
+  .wu-steps{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .wu-steps li{font-size:1.25rem}
+  .wu-steps li::before{width:28px;height:28px;font-size:.95rem}
+  .wall-sec{padding-top:28px}
+  .hero h1{margin-top:16px}
+  .street{margin-top:16px}
+  .hero .lede{font-size:.97rem;line-height:1.55}
+}
+.wall-sec .wallup{margin-bottom:0}
+
 @media (max-width:1080px){
   .svc-grid{grid-template-columns:1fr 1fr}
   .trust-in{grid-template-columns:repeat(3,1fr);row-gap:16px}
@@ -299,6 +355,8 @@ footer a:hover{color:#fff}
 </head>
 <body>
 
+<div class="loader" id="loader" aria-hidden="true"><div class="ld-in"><div class="ld-wall"><div class="ld-row"><span class="ld-b h" style="animation-delay:0.75s"></span><span class="ld-b" style="animation-delay:0.80s"></span><span class="ld-b" style="animation-delay:0.85s"></span><span class="ld-b" style="animation-delay:0.90s"></span><span class="ld-b h" style="animation-delay:0.95s"></span></div><div class="ld-row"><span class="ld-b" style="animation-delay:0.55s"></span><span class="ld-b" style="animation-delay:0.60s"></span><span class="ld-b" style="animation-delay:0.65s"></span><span class="ld-b" style="animation-delay:0.70s"></span></div><div class="ld-row"><span class="ld-b h" style="animation-delay:0.30s"></span><span class="ld-b" style="animation-delay:0.35s"></span><span class="ld-b" style="animation-delay:0.40s"></span><span class="ld-b" style="animation-delay:0.45s"></span><span class="ld-b h" style="animation-delay:0.50s"></span></div><div class="ld-row"><span class="ld-b" style="animation-delay:0.10s"></span><span class="ld-b" style="animation-delay:0.15s"></span><span class="ld-b" style="animation-delay:0.20s"></span><span class="ld-b" style="animation-delay:0.25s"></span></div><div class="ld-dpc"></div></div><div class="ld-name">Yorkshire Bricks Solutions</div><div class="ld-cap">Leeds and nationwide</div></div></div>
+
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a href="#top" class="brand" aria-label="Yorkshire Bricks Solutions home">
@@ -355,6 +413,14 @@ footer a:hover{color:#fff}
         </div>
         <div class="ground"></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="wall-sec" aria-label="How a wall goes up">
+  <div class="wrap">
+    <div class="wallup" id="wallup"><svg viewBox="0 0 640 280" class="wu-svg" role="img" aria-label="A wall building up from the footing: substructure blockwork, the DPC, then facing brick"><rect x="0" y="150" width="640" height="130" fill="#8a7b66"/><rect class="wu-trench" x="150" y="150" width="340" height="130" fill="#c9b99f"/><rect x="0" y="144" width="640" height="10" fill="#6b6f63"/><rect class="wu-footing" x="165" y="236" width="310" height="34" fill="#b9bcc0"/><rect class="wu-u" style="--t:0.55s" x="200" y="196" width="80" height="38" fill="#8d9096"/><rect class="wu-u" style="--t:0.64s" x="284" y="196" width="80" height="38" fill="#8d9096"/><rect class="wu-u" style="--t:0.73s" x="368" y="196" width="80" height="38" fill="#8d9096"/><rect class="wu-u" style="--t:0.82s" x="200" y="154" width="38" height="38" fill="#8d9096"/><rect class="wu-u" style="--t:0.91s" x="242" y="154" width="80" height="38" fill="#8d9096"/><rect class="wu-u" style="--t:1.00s" x="326" y="154" width="80" height="38" fill="#8d9096"/><rect class="wu-u" style="--t:1.09s" x="410" y="154" width="40" height="38" fill="#8d9096"/><rect class="wu-dpc" x="196" y="146" width="258" height="6" fill="#1b1c1f"/><rect class="wu-u" style="--t:1.63s" x="200" y="122" width="50" height="20" fill="#a8321e"/><rect class="wu-u" style="--t:1.68s" x="252" y="122" width="50" height="20" fill="#b63c25"/><rect class="wu-u" style="--t:1.73s" x="304" y="122" width="50" height="20" fill="#8e2a18"/><rect class="wu-u" style="--t:1.78s" x="356" y="122" width="50" height="20" fill="#c24a31"/><rect class="wu-u" style="--t:1.83s" x="408" y="122" width="50" height="20" fill="#a8321e"/><rect class="wu-u" style="--t:1.88s" x="200" y="98" width="24" height="20" fill="#b63c25"/><rect class="wu-u" style="--t:1.93s" x="226" y="98" width="50" height="20" fill="#8e2a18"/><rect class="wu-u" style="--t:1.98s" x="278" y="98" width="50" height="20" fill="#c24a31"/><rect class="wu-u" style="--t:2.03s" x="330" y="98" width="50" height="20" fill="#a8321e"/><rect class="wu-u" style="--t:2.08s" x="382" y="98" width="50" height="20" fill="#b63c25"/><rect class="wu-u" style="--t:2.13s" x="434" y="98" width="20" height="20" fill="#8e2a18"/><rect class="wu-u" style="--t:2.18s" x="200" y="74" width="50" height="20" fill="#8e2a18"/><rect class="wu-u" style="--t:2.23s" x="252" y="74" width="50" height="20" fill="#c24a31"/><rect class="wu-u" style="--t:2.28s" x="304" y="74" width="50" height="20" fill="#a8321e"/><rect class="wu-u" style="--t:2.33s" x="356" y="74" width="50" height="20" fill="#b63c25"/><rect class="wu-u" style="--t:2.38s" x="408" y="74" width="50" height="20" fill="#8e2a18"/><rect class="wu-u" style="--t:2.43s" x="200" y="50" width="24" height="20" fill="#c24a31"/><rect class="wu-u" style="--t:2.48s" x="226" y="50" width="50" height="20" fill="#a8321e"/><rect class="wu-u" style="--t:2.53s" x="278" y="50" width="50" height="20" fill="#b63c25"/><rect class="wu-u" style="--t:2.58s" x="330" y="50" width="50" height="20" fill="#8e2a18"/><rect class="wu-u" style="--t:2.63s" x="382" y="50" width="50" height="20" fill="#c24a31"/><rect class="wu-u" style="--t:2.68s" x="434" y="50" width="20" height="20" fill="#a8321e"/><text x="18" y="138" font-family="Albert Sans, sans-serif" font-size="15" font-weight="700" fill="#1b1c1f">Ground level</text></svg>
+      <ol class="wu-steps"><li style="--t:.2s">Footing</li><li style="--t:.6s">Substructure</li><li style="--t:1.35s">DPC</li><li style="--t:1.9s">Facing brick</li></ol>
     </div>
   </div>
 </section>
@@ -591,6 +657,15 @@ footer a:hover{color:#fff}
   var ph = document.getElementById('f-phone');
   ph.addEventListener('input', function(){ ph.value = ph.value.replace(/\s+/g,''); ph.setCustomValidity(ph.validity.patternMismatch ? 'Please enter a UK phone number' : ''); });
 
+  // loader
+  var loader = document.getElementById('loader');
+  setTimeout(function(){ loader.classList.add('done'); }, 1950);
+  setTimeout(function(){ if (loader.parentNode) loader.parentNode.removeChild(loader); }, 2350);
+
+  // wall up under the hero
+  var wu = document.getElementById('wallup');
+  new IntersectionObserver(function(es, o){ es.forEach(function(e){ if (e.isIntersecting){ setTimeout(function(){ wu.classList.add('go'); }, Math.max(0, 2000 - performance.now())); o.disconnect(); } }); }, {threshold:.3}).observe(wu);
+
   // street lays up, plot by plot
   var street = document.getElementById('street'), tally = document.getElementById('tally');
   var plots = street.querySelectorAll('.plot');
@@ -605,7 +680,7 @@ footer a:hover{color:#fff}
       });
     });
   }
-  requestAnimationFrame(function(){
+  setTimeout(function(){
     street.classList.add('go');
     if (!reduce) stagger();
     var target = 1000, start = performance.now(), dur = reduce ? 1 : 3400;
@@ -614,7 +689,7 @@ footer a:hover{color:#fff}
       tally.textContent = v.toLocaleString('en-GB') + (t === 1 ? '+' : '');
       if (t < 1) requestAnimationFrame(tick);
     })(start);
-  });
+  }, reduce ? 0 : 1900);
 
   // reveals
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
